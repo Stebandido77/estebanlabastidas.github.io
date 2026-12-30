@@ -1,0 +1,43 @@
+# Keeps the page up to date with public sources only (GitHub, PyPI and data/live).
+name: live
+on:
+  schedule: [{ cron: '17 10 * * *' }]   # 5:17 a. m. in Bogotá
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['data/live/**', 'tools/live/**', 'js/live.js']
+  pull_request:
+    paths: ['data/live/**', 'tools/live/**', 'js/live.js', 'assets/data/**', '.github/workflows/live.yml']
+permissions: { contents: read }
+concurrency: { group: live, cancel-in-progress: false }
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/live/test.mjs
+  update:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions: { contents: write, pages: write }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22 }
+      - run: node tools/live/build.mjs
+        env: { GITHUB_TOKEN: '${{ github.token }}' }
+      - name: publish only assets/data/live.js, and only if it changed
+        env: { GH_TOKEN: '${{ github.token }}' }
+        run: |
+          git add assets/data/live.js
+          if git diff --cached --quiet; then echo "nothing new"; exit 0; fi
+          git -c user.name='github-actions[bot]' -c user.email='41898282+github-actions[bot]@users.noreply.github.com' \
+            commit -q -m 'live: update public project data'
+          git push -q origin HEAD:main
+          # a push made with this token does not start a Pages build by itself
+          gh api -X POST "repos/$GITHUB_REPOSITORY/pages/builds"

@@ -1,0 +1,26 @@
+[
+  {
+    "date": "2026-12",
+    "project": "banrep-minutas-nlp",
+    "text": "Released the code and first results of a text analysis of 129 Banco de la República Board minutes, from 2012 to 2026.",
+    "url": "https://github.com/Stebandido77/banrep-minutas-nlp"
+  },
+  {
+    "date": "2026-11",
+    "project": "pulso",
+    "text": "pulso 1.3.0 on PyPI: 235 of the 237 months in its catalog are now validated against DANE's official labor-market figures.",
+    "url": "https://pypi.org/project/pulso-co/"
+  },
+  {
+    "date": "2026-11",
+    "project": "chapinero-prices",
+    "text": "First place, public and private leaderboards, in the Kaggle competition of the Big Data and Machine Learning course at Universidad de los Andes, with a classmate.",
+    "url": "https://github.com/Stebandido77/Problem-set3"
+  },
+  {
+    "date": "2026-09",
+    "project": "whoop-lab",
+    "text": "Open-sourced WHOOP Lab, a dashboard that analyzes a WHOOP export in the browser without uploading it.",
+    "url": "https://github.com/Stebandido77/whoop-lab"
+  }
+]

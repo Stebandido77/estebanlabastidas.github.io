@@ -74,6 +74,7 @@
 .pdet .tg{font:500 10px/1.6 var(--mono);letter-spacing:.12em;color:var(--amber);text-transform:uppercase;margin-bottom:8px}
 .pdet p{margin:0;color:#d9d1c1;font-size:13px;line-height:1.7;max-width:80ch}
 .pdet a{color:var(--amber-hi)}
+.pdet .upd{display:block;margin-top:8px;font:500 11px/1.6 var(--mono);color:var(--text-2)}
 .live{display:inline-flex;align-items:center;gap:5px;font:500 9.5px/1 var(--mono);letter-spacing:.12em;color:var(--amber-hi);margin-left:6px;vertical-align:3px;text-transform:uppercase}
 .live::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber-hi);box-shadow:0 0 8px var(--amber-hi)}
 
