@@ -25,6 +25,7 @@ EOS.register('projects', {
       grid.innerHTML = items.map(p => `<button class="fi ${p.n===cur?'on':''}" data-n="${p.n}">${folder(FC[p.c])}<span class="nm">${esc(p.plain.split(' — ')[0].replace(/ \(ABI\)/,''))}</span></button>`).join('');
       const p = PROJ.find(x => x.n===cur);
       det.innerHTML = `<div class="no">${esc(p.no)}</div><h3>${p.t.replace('project__live','live')}</h3><div class="tg">${esc(p.tags)}</div><p>${p.b.replace(/class="project__link"/g,'')}</p>`;
+      det.scrollTop = 0;
       $$('.fi', grid).forEach(b => { b.onclick = () => { cur = b.dataset.n; draw(); }; });
     };
     $$('[data-pc]', w).forEach(b => b.onclick = () => { c = b.dataset.pc; $$('[data-pc]', w).forEach(x => x.classList.toggle('on', x===b)); draw(); });
