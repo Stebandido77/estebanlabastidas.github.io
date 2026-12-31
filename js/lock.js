@@ -1,7 +1,7 @@
-/* Login screen: macOS-style, over generative contours of the Andes.
+/* Welcome screen: swipe, tap or press a key to enter, over generative contours of the Andes.
    Value-noise fbm + a N–S cordillera ridge + the sabana basin, drawn with marching squares.
    Shown once per session (sessionStorage); "Lock Screen ⌃⌘Q" brings it back.
-   When the user enters, the login fades out, the desktop opens behind it, and the node
+   When the user enters, it fades out, the desktop opens behind it, and the node
    and its rAF are removed. */
 (() => {
 const EOS = window.EOS, {RM, $, phone} = EOS;
@@ -89,15 +89,33 @@ function mount(){
   lkTick(); clockTimer = setInterval(lkTick, 10000);
   lock.addEventListener('pointermove', e => { tm.x = e.clientX; tm.y = e.clientY; if (RM) redrawOnce(); });
   lock.addEventListener('pointerleave', () => { tm.x = tm.y = -1e4; if (RM) redrawOnce(); });
-  lock.addEventListener('pointerdown', e => { if (!e.target.closest('.lk-login')) setTimeout(() => $('#lkpw', lock).focus({preventScroll:true}), 0); });
-  $('#lklogin', lock).addEventListener('submit', e => { e.preventDefault(); unlock(); });
+  swipe(lock, $('#lkgo', lock));
   if (RM) redrawOnce(); else raf = requestAnimationFrame(loop);
-  setTimeout(() => lock && $('#lkpw', lock).focus({preventScroll:true}), 300);
+  setTimeout(() => locked && lock.focus({preventScroll:true}), 300);
+}
+/* A swipe in any direction, starting anywhere, carries the knob along and enters on release.
+   A tap or click enters through `click`, never `pointerup`: on touch screens the click comes
+   later and would land on whatever is underneath once this screen lets events through. */
+const SLOP = 24, REACH = 160;
+function swipe(el, go){
+  let id = null, x = 0, y = 0;
+  const dist = e => Math.hypot(e.clientX - x, e.clientY - y);
+  const end = () => { id = null; el.classList.remove('drag'); go.style.removeProperty('--p'); };
+  el.addEventListener('pointerdown', e => {
+    if (!e.isPrimary) { end(); return; }   /* a second finger is a pinch, not a swipe */
+    if (e.button || e.target.closest('.lk-snd')) return;
+    id = e.pointerId; x = e.clientX; y = e.clientY; el.classList.add('drag');
+    try { el.setPointerCapture(id); } catch (_) {}
+  });
+  el.addEventListener('pointermove', e => { if (e.pointerId === id) go.style.setProperty('--p', Math.min(1, dist(e) / REACH)); });
+  el.addEventListener('pointerup', e => { if (e.pointerId !== id) return; const far = dist(e) > SLOP; end(); if (far) unlock(); });
+  el.addEventListener('pointercancel', e => { if (e.pointerId === id) end(); });
+  el.addEventListener('click', e => { if (!e.target.closest('.lk-snd')) unlock(); });
 }
 function unlock(){
   if (!locked) return; locked = false; EOS.locked = false;
   try { sessionStorage.setItem(KEY, '1'); } catch (e) {}
-  document.documentElement.classList.add('unlocked');   /* the desktop appears behind the fading login */
+  document.documentElement.classList.add('unlocked');   /* the desktop appears behind the fading screen */
   const el = lock;
   el.classList.add('up');
   document.dispatchEvent(new CustomEvent('eos:unlock'));
@@ -117,10 +135,11 @@ EOS.unlock = unlock; EOS.lock = relock;
 
 document.addEventListener('keydown', e => {
   if (locked) {
-    if (e.key === 'Enter' && !e.target.closest('.lk-login')) { e.preventDefault(); unlock(); }
-    if (e.key === 'Tab') {   /* keep focus inside the login */
-      const f = [$('#lkpw', lock), $('.lk-pw button', lock)], i = f.indexOf(document.activeElement);
-      e.preventDefault(); f[(i + (e.shiftKey ? f.length-1 : 1)) % f.length].focus();
+    const onSound = e.key === ' ' && e.target.closest('.lk-snd');   /* Space there toggles the music */
+    if (['Enter', ' ', 'ArrowRight', 'ArrowUp'].includes(e.key) && !onSound && !e.ctrlKey && !e.metaKey && !e.altKey) { e.preventDefault(); unlock(); }
+    if (e.key === 'Tab') {   /* keep focus inside this screen */
+      const f = [$('#lkgo', lock), $('#lksnd', lock)], i = f.indexOf(document.activeElement);
+      e.preventDefault(); f[i < 0 ? 0 : (i + 1) % f.length].focus();
     }
     return;
   }

@@ -373,7 +373,7 @@ window.DATA = {
   "pipeline": [
     {"title": "After the Ponzi: cohort effects of the DMG collapse", "venue": "Working title · in design", "abstract": "Cohort × intensity difference-in-differences with a Bayesian learning model in the spirit of Malmendier & Nagel, on ELCA panel data. Outcomes: trust and financial sophistication across municipalities.", "tags": "DiD · ELCA · BEHAVIORAL FINANCE"},
     {"title": "Bre-B and deposit-market competition", "venue": "Working title · in design", "abstract": "How Colombia's instant-payment system changes competition for deposits. Difference-in-differences on SFC and Banco de la República data.", "tags": "PAYMENTS · BANKING · DiD"},
-    {"title": "Phones out: the UNCOLI school restriction", "venue": "Working title · in design", "abstract": "Impact of Bogotá's UNCOLI schools removing phones from classrooms. Individual-level Saber 11 outcomes, all other schools as counterfactual, parallel-trends validation.", "tags": "EDUCATION · IMPACT EVALUATION"},
+    {"title": "Phones out: the UNCOLI school restriction", "venue": "Working title · building new results", "abstract": "Impact of Bogotá's UNCOLI schools removing phones from classrooms. Individual-level Saber 11 outcomes, all other schools as counterfactual, parallel-trends validation.", "tags": "EDUCATION · IMPACT EVALUATION"},
     {"title": "The minimum wage and Colombian labor markets", "venue": "Working title · in design", "abstract": "Impact evaluation with exposure-based counterfactuals: industries with more versus fewer minimum-wage workers, and workers just above the minimum.", "tags": "LABOR · GEIH · IMPACT EVALUATION"}
   ],
 
@@ -732,8 +732,8 @@ window.DATA = {
        "open": [["research", "D2"]]},
       {"id": "desk_uncoli", "t": {"es": "Celulares fuera del aula (UNCOLI)", "en": "Phones out (UNCOLI)"},
        "keys": ["uncoli"], "weak": ["celulares", "celular", "phones", "phone", "telefonos", "smartphones", "colegios", "schools"],
-       "a": {"es": "Una investigación en diseño sobre el impacto de que los colegios UNCOLI de Bogotá sacaran los celulares de las aulas.",
-             "en": "Research in design on the impact of Bogotá's UNCOLI schools removing phones from classrooms."},
+       "a": {"es": "Una investigación sobre el impacto de que los colegios UNCOLI de Bogotá sacaran los celulares de las aulas. Esteban está construyendo nuevos resultados.",
+             "en": "Research on the impact of Bogotá's UNCOLI schools removing phones from classrooms. Esteban is building new results."},
        "how": {"es": "Usa resultados individuales de Saber 11, con el resto de colegios como contrafactual, y valida las tendencias paralelas.",
                "en": "It uses individual-level Saber 11 outcomes, with all other schools as the counterfactual, and validates parallel trends."},
        "open": [["research", "D3"]]},
@@ -855,8 +855,8 @@ window.DATA = {
        "links": [["Kaggle", "https://www.kaggle.com/elabastidas"]]},
       {"id": "list_papers", "t": {"es": "Todos los papers", "en": "All papers"},
        "keys": [], "weak": ["todos los papers", "all papers", "all the papers", "lista de papers", "que papers", "what papers", "which papers", "cuantos papers", "how many papers", "publicaciones", "publications", "todas las investigaciones"],
-       "a": {"es": "Hay ocho papers: uno en revisión en Emerging Markets Review (pronóstico de inflación y parsimonia), uno en SSRN (alerta temprana híbrida de inflación), uno publicado (coca y rendimiento académico), varios working papers (sesgo mediático, Born This Way, desigualdad espacial en Bogotá) y dos en curso (riesgo bancario y LLMs en pronóstico macro). Además hay cuatro investigaciones en diseño.",
-             "en": "There are eight papers: one under review at Emerging Markets Review (inflation forecasting and parsimony), one on SSRN (hybrid inflation early warning), one published (coca and academic performance), several working papers (media bias, Born This Way, spatial inequality in Bogotá) and two in progress (banking risk and LLMs in macro forecasting). Four more studies are in design."},
+       "a": {"es": "Hay ocho papers: uno en revisión en Emerging Markets Review (pronóstico de inflación y parsimonia), uno en SSRN (alerta temprana híbrida de inflación), uno publicado (coca y rendimiento académico), varios working papers (sesgo mediático, Born This Way, desigualdad espacial en Bogotá) y dos en curso (riesgo bancario y LLMs en pronóstico macro). Además hay tres investigaciones en diseño y una, sobre los celulares en los colegios UNCOLI, con nuevos resultados en construcción.",
+             "en": "There are eight papers: one under review at Emerging Markets Review (inflation forecasting and parsimony), one on SSRN (hybrid inflation early warning), one published (coca and academic performance), several working papers (media bias, Born This Way, spatial inequality in Bogotá) and two in progress (banking risk and LLMs in macro forecasting). Three more studies are in design, and one, on phones in UNCOLI schools, is building new results."},
        "open": [["research"]]},
       {"id": "list_projects", "t": {"es": "Todos los proyectos", "en": "All projects"},
        "keys": [], "weak": ["todos los proyectos", "all projects", "all the projects", "que proyectos", "what projects", "which projects", "cuantos proyectos", "how many projects", "lista de proyectos"],
