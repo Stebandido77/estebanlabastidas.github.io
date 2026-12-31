@@ -5,7 +5,7 @@
    B. Files (optional): if DATA.music.playlist points to a playlist.json with .mp3 tracks,
       <audio> elements play them with a 3 s crossfade.
    Master never exceeds -18 dB; 2 s fade in, 1 s fade out; fades to silence while the tab is hidden.
-   UI: speaker in the menubar, the Music app, the ♪ toggle on the login, and `music` in Terminal. */
+   UI: speaker in the menubar, the Music app, the ♪ toggle on the welcome screen, and `music` in Terminal. */
 (() => {
 const EOS = window.EOS, {D, $} = EOS;
 const KEY = 'eos.music', MAX = Math.pow(10, -18/20);   /* -18 dB */
@@ -164,7 +164,7 @@ range.addEventListener('input', () => setVolume(range.value / 100));
 document.addEventListener('pointerdown', e => { if (!pop.hidden && !e.target.closest('#sndpop,#snd')) pop.hidden = true; });
 document.addEventListener('keydown', e => { if (e.key === 'Escape' && !pop.hidden) { pop.hidden = true; snd.focus(); } });
 
-/* ── login: ♪ arms the music; entering starts it within that same gesture ── */
+/* ── welcome screen: ♪ arms the music; entering starts it within that same gesture ── */
 const lk = $('#lksnd');
 if (lk) {
   const lkPaint = () => { lk.setAttribute('aria-pressed', armed); lk.querySelector('span').textContent = armed ? 'sound on' : 'sound off'; };

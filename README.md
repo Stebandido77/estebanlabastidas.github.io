@@ -1,6 +1,6 @@
 # estebanOS — sitio personal de Esteban Labastidas
 
-Un escritorio tipo macOS en el navegador: login sobre curvas de nivel de los Andes, wallpaper de
+Un escritorio tipo macOS en el navegador: bienvenida (deslizar para entrar) sobre curvas de nivel de los Andes, wallpaper de
 Bogotá en blanco y negro, menubar con todas las páginas, Dock, ventanas que se arrastran,
 redimensionan y minimizan, búsqueda con ⌘K, música generativa y, en el celular, una pantalla de
 inicio tipo iOS.
@@ -20,7 +20,8 @@ python -m http.server 8000
 # http://localhost:8000/
 ```
 
-El login aparece una vez por sesión del navegador. Para verlo de nuevo: menú **EL → Lock Screen**
+La bienvenida aparece una vez por sesión del navegador y se pasa deslizando, tocando, con clic o con
+Enter. No pide contraseña. Para verla de nuevo: menú **EL → Lock Screen**
 (⌃⌘Q) o cierra la pestaña.
 
 ## Editar el contenido
@@ -85,7 +86,7 @@ así; no son datos de mercado.
 
 Por defecto la música es **generativa**: se crea en el navegador con Web Audio, sin archivos ni
 licencias. Nunca suena sola: arranca con el parlante de la menubar, la app Music, el comando
-`music` en la Terminal o el botón ♪ del login.
+`music` en la Terminal o el botón ♪ de la bienvenida.
 
 ### Agregar pistas propias
 
@@ -112,7 +113,7 @@ motor generativo.
 | ⌥W | Cerrar la ventana activa |
 | ⌥M | Minimizar la ventana activa |
 | ⌥` | Alternar entre ventanas |
-| ⌃⌘Q | Bloquear (volver al login) |
+| ⌃⌘Q | Volver a la bienvenida |
 | Doble clic en la barra de título | Zoom a la zona de trabajo |
 
 ⌘W, ⌘M y ⌘` también están conectados, pero Safari y Chrome los reservan para la pestaña o la
@@ -122,12 +123,12 @@ Los mismos comandos están en el menú **EL → Window**.
 ## Estructura
 
 ```
-index.html                 shell: login, menubar, Dock, home del celular, <noscript>
-css/os.css                 tokens, wallpaper, login, menubar, Dock, ventanas, Spotlight
+index.html                 shell: bienvenida, menubar, Dock, home del celular, <noscript>
+css/os.css                 tokens, wallpaper, bienvenida, menubar, Dock, ventanas, Spotlight
 css/apps.css               estilos de cada app
 js/os.js                   window manager, layout, menús, Spotlight, reloj
 js/wallpaper.js            foto de Bogotá en B/N + skyline procedural de respaldo + grano
-js/lock.js                 login estilo macOS (curvas de nivel)
+js/lock.js                 bienvenida: deslizar para entrar (curvas de nivel)
 js/apps/*.js               una app por archivo
 js/portrait.js             retrato de palabras → foto
 js/audio.js                motor de música

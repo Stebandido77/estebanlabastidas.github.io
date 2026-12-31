@@ -65,29 +65,29 @@
   <div class="grain" id="grain"></div>
 </div>
 
-<div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Login screen. Press Enter to open." tabindex="-1">
+<div class="lock" id="lock" role="dialog" aria-modal="true" aria-label="Welcome screen. Swipe, tap or press Enter to open." tabindex="-1">
   <canvas id="topo" aria-hidden="true"></canvas>
   <div class="lk-vig"></div>
   <div class="lk-mark" id="lkmark" aria-hidden="true"><i></i><span>BOGOTÁ · 4°36′N 74°05′W · 2,640 m</span></div>
-  <div class="lk-stat" aria-hidden="true"><span><b class="lk-kb">ABC</b><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0Z" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/></svg></span></div>
+  <div class="lk-stat" aria-hidden="true"><span><svg width="16" height="12" viewBox="0 0 16 12"><path d="M8 11.5 5.6 9a3.4 3.4 0 0 1 4.8 0L8 11.5Zm-4.2-4.3L2.3 5.7a8 8 0 0 1 11.4 0l-1.5 1.5a5.9 5.9 0 0 0-8.4 0Z" fill="#fff"/></svg><svg width="27" height="13" viewBox="0 0 27 13"><rect x=".5" y=".5" width="23" height="12" rx="3.5" fill="none" stroke="#fff" opacity=".45"/><rect x="2" y="2" width="17" height="9" rx="2" fill="#fff"/></svg></span></div>
   <div class="lk-clock">
     <p class="lk-date" id="lkdate">—</p>
     <p class="lk-time" id="lktime">--:--</p>
   </div>
   <script>/* fill the clock before first paint (it is the LCP element); lock.js keeps it ticking */
   try{var n=new Date(),z='America/Bogota';document.getElementById('lktime').textContent=new Intl.DateTimeFormat('en-US',{timeZone:z,hour:'numeric',minute:'2-digit',hour12:false}).format(n).replace(/^24/,'00');document.getElementById('lkdate').textContent=new Intl.DateTimeFormat('en-US',{timeZone:z,weekday:'long',month:'long',day:'numeric'}).format(n)}catch(e){}</script>
-  <form class="lk-login" id="lklogin" autocomplete="off">
+  <div class="lk-hi">
     <div class="lk-ava" aria-hidden="true">EL</div>
-    <p class="lk-name">Esteban Labastidas</p>
-    <div class="lk-pw">
-      <label for="lkpw" class="sr">Password</label>
-      <input id="lkpw" type="password" placeholder="Enter Password" aria-describedby="lkhint">
-      <button type="submit" aria-label="Log in"><svg width="12" height="12" viewBox="0 0 12 12" aria-hidden="true"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-    </div>
-    <p class="lk-hint" id="lkhint">No password needed — press Enter</p>
-  </form>
+    <p class="lk-wel">Welcome to</p>
+    <h1 class="lk-name">Esteban’s web page</h1>
+    <button class="lk-go" id="lkgo" type="button">
+      <span class="lk-knob" aria-hidden="true"><svg width="16" height="16" viewBox="0 0 12 12"><path d="M2 6h8M6.5 2.5 10 6l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+      <span class="lk-txt">Swipe to enter</span>
+    </button>
+    <p class="lk-hint"><span class="lk-touch">or just tap</span><span class="lk-mouse">or click, or press Enter</span></p>
+  </div>
   <p class="lk-cap" aria-hidden="true">fig. 0 — Andes, in contour · move the cursor</p>
-  <button class="lk-snd" id="lksnd" type="button" aria-pressed="false" title="Play music when you log in"><b aria-hidden="true">♪</b> <span>sound off</span></button>
+  <button class="lk-snd" id="lksnd" type="button" aria-pressed="false" title="Play music when you enter"><b aria-hidden="true">♪</b> <span>sound off</span></button>
 </div>
 
 <header class="menubar">
