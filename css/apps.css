@@ -232,6 +232,7 @@
   .side{width:auto;display:flex;gap:4px;overflow-x:auto;padding:8px;border-right:0;border-bottom:1px solid rgba(0,0,0,.4)}
   .side h5{display:none} .side button{width:auto;white-space:nowrap;flex:none}
   .list,.nlist{width:auto;max-height:40%;border-right:0;border-bottom:1px solid rgba(0,0,0,.4)}
+  .wb.split.proj > div:last-child{min-height:0}   /* folders scroll; the description stays in view below them */
   .about{padding:18px}
   .pframe{max-width:320px}
   .about h2{font-size:44px}
